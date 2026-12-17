@@ -8,14 +8,20 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace updateInstitutionRegistry {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    capitalAmount: {
-      displayName: 'CapitalAmount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,17 +29,17 @@ export namespace updateInstitutionRegistry {
       nullable: false;
       type: 'timestamp';
     };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,35 +53,35 @@ export namespace updateInstitutionRegistry {
       nullable: false;
       type: 'string';
     };
-    institutionNameJapanese: {
-      displayName: 'InstitutionNameJapanese';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    institutionNameRomaji: {
-      displayName: 'InstitutionNameRomaji';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    isDesignatedSystemicallyImportant: {
-      displayName: 'IsDesignatedSystemicallyImportant';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    licenseType: {
-      displayName: 'LicenseType';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    registrationDate: {
-      displayName: 'RegistrationDate';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +98,32 @@ export namespace updateInstitutionRegistry {
   };
 
   /**
-   * Updates capital amount, license status, or systemic importance designation for a registered financial institution.
+   * Record a verified crosswalk edge from ASSOC-6411-JPN-BOJ.
    */
   export interface Params {
-    readonly capitalAmount?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly institutionNameJapanese: ActionParam.PrimitiveType<'string'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly institutionNameRomaji: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly isDesignatedSystemicallyImportant?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly licenseType: ActionParam.PrimitiveType<'string'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly registrationDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace updateInstitutionRegistry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates capital amount, license status, or systemic importance designation for a registered financial institution.
+     * Record a verified crosswalk edge from ASSOC-6411-JPN-BOJ.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: updateInstitutionRegistry.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<updateInstitutionRegistry.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Updates capital amount, license status, or systemic importance designation for a registered financial institution.
+ * Record a verified crosswalk edge from ASSOC-6411-JPN-BOJ.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [capitalAmount]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} institutionNameJapanese
- * @param {ActionParam.PrimitiveType<"string">} institutionNameRomaji
- * @param {ActionParam.PrimitiveType<"boolean">} [isDesignatedSystemicallyImportant]
- * @param {ActionParam.PrimitiveType<"string">} licenseType
- * @param {ActionParam.PrimitiveType<"timestamp">} [registrationDate]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface updateInstitutionRegistry extends ActionDefinition<updateInstitutionRegistry.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'updateInstitutionRegistry';
-    description: 'Updates capital amount, license status, or systemic importance designation for a registered financial institution.';
-    displayName: 'Update Institution Registry';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ASSOC-6411-JPN-BOJ.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      FinancialInstitutionRegistry: {
+      Assoc6411JpnBojCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: updateInstitutionRegistry.ParamsDefinition;
-    rid: 'ri.action.update-institution-registry';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'update-institution-registry';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: updateInstitutionRegistry.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'updateInstitutionRegistry';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'update-institution-registry';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const updateInstitutionRegistry: updateInstitutionRegistry = {
-  apiName: 'updateInstitutionRegistry',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'update-institution-registry',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

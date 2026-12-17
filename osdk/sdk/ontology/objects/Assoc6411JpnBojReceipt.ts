@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MonetaryPolicyDecision } from './MonetaryPolicyDecision.js';
+import type { Assoc6411JpnBojSchemeEntry } from './Assoc6411JpnBojSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PolicyBoardMember {
+export namespace Assoc6411JpnBojReceipt {
   export type PropertyKeys =
-    | 'appointmentDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'memberNameJapanese'
-    | 'memberNameRomaji'
-    | 'roleTitle'
-    | 'termEndDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly votedDecisions: MonetaryPolicyDecision.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc6411JpnBojSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AppointmentDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly appointmentDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +58,6 @@ export namespace PolicyBoardMember {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,33 +70,39 @@ export namespace PolicyBoardMember {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberNameJapanese'
+     *   display name: 'ReceiptId'
      */
-    readonly memberNameJapanese: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MemberNameRomaji'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly memberNameRomaji: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoleTitle'
+     *   display name: 'RootCid'
      */
-    readonly roleTitle: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TermEndDate'
+     *   display name: 'SchemeEntryId'
      */
-    readonly termEndDate: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace PolicyBoardMember {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PolicyBoardMember, PolicyBoardMember.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc6411JpnBojReceipt, Assoc6411JpnBojReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PolicyBoardMember.Props = keyof PolicyBoardMember.Props,
-  > = $Osdk.Instance<PolicyBoardMember, OPTIONS, K>;
+    K extends keyof Assoc6411JpnBojReceipt.Props = keyof Assoc6411JpnBojReceipt.Props,
+  > = $Osdk.Instance<Assoc6411JpnBojReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PolicyBoardMember.Props = keyof PolicyBoardMember.Props,
+    K extends keyof Assoc6411JpnBojReceipt.Props = keyof Assoc6411JpnBojReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PolicyBoardMember extends $ObjectTypeDefinition {
+export interface Assoc6411JpnBojReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PolicyBoardMember';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Assoc6411JpnBojReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PolicyBoardMember.ObjectSet;
-    props: PolicyBoardMember.Props;
-    linksType: PolicyBoardMember.Links;
-    strictProps: PolicyBoardMember.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PolicyBoardMember';
-    description: 'An individual member of the Bank of Japan Policy Board (政策委員会) with voting rights on monetary policy decisions.';
-    displayName: 'Policy Board Member';
+    objectSet: Assoc6411JpnBojReceipt.ObjectSet;
+    props: Assoc6411JpnBojReceipt.Props;
+    linksType: Assoc6411JpnBojReceipt.Links;
+    strictProps: Assoc6411JpnBojReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc6411JpnBojReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-6411-JPN-BOJ.';
+    displayName: 'ASSOC-6411-JPN-BOJ Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface PolicyBoardMember extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      votedDecisions: $ObjectMetadata.Link<MonetaryPolicyDecision, true>;
+      schemeEntry: $ObjectMetadata.Link<Assoc6411JpnBojSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AppointmentDate'
+       *   display name: 'CanonicalTargetId'
        */
-      appointmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,12 +193,6 @@ export interface PolicyBoardMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -204,33 +205,39 @@ export interface PolicyBoardMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberNameJapanese'
+       *   display name: 'ReceiptId'
        */
-      memberNameJapanese: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberNameRomaji'
+       *   display name: 'RepositoryAnchorId'
        */
-      memberNameRomaji: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoleTitle'
+       *   display name: 'RootCid'
        */
-      roleTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TermEndDate'
+       *   display name: 'SchemeEntryId'
        */
-      termEndDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface PolicyBoardMember extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PolicyBoardMember';
+    rid: 'ri.Assoc6411JpnBojReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PolicyBoardMember = {
+export const Assoc6411JpnBojReceipt = {
   type: 'object',
-  apiName: 'PolicyBoardMember',
+  apiName: 'Assoc6411JpnBojReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PolicyBoardMember',
+    rid: 'ri.Assoc6411JpnBojReceipt',
   },
-} satisfies PolicyBoardMember & { internalDoNotUseMetadata: { rid: string } } as PolicyBoardMember;
+} satisfies Assoc6411JpnBojReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc6411JpnBojReceipt;

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ComplianceObligation } from './ComplianceObligation.js';
+import type { Assoc6411JpnBojConceptNode } from './Assoc6411JpnBojConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FinancialInstitutionRegistry {
+export namespace Assoc6411JpnBojCrosswalkEdge {
   export type PropertyKeys =
-    | 'capitalAmount'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'institutionNameJapanese'
-    | 'institutionNameRomaji'
-    | 'isDesignatedSystemicallyImportant'
-    | 'licenseType'
-    | 'registrationDate'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly applicableObligations: $SingleLinkAccessor<ComplianceObligation>;
+    readonly sourceConcept: $SingleLinkAccessor<Assoc6411JpnBojConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapitalAmount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capitalAmount: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,15 +58,15 @@ export namespace FinancialInstitutionRegistry {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +82,33 @@ export namespace FinancialInstitutionRegistry {
     /**
      *   property status: active
      *
-     *   display name: 'InstitutionNameJapanese'
+     *   display name: 'MappingRelation'
      */
-    readonly institutionNameJapanese: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InstitutionNameRomaji'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly institutionNameRomaji: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsDesignatedSystemicallyImportant'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isDesignatedSystemicallyImportant: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseType'
+     *   display name: 'TargetConceptCode'
      */
-    readonly licenseType: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace FinancialInstitutionRegistry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FinancialInstitutionRegistry, FinancialInstitutionRegistry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc6411JpnBojCrosswalkEdge, Assoc6411JpnBojCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FinancialInstitutionRegistry.Props = keyof FinancialInstitutionRegistry.Props,
-  > = $Osdk.Instance<FinancialInstitutionRegistry, OPTIONS, K>;
+    K extends keyof Assoc6411JpnBojCrosswalkEdge.Props = keyof Assoc6411JpnBojCrosswalkEdge.Props,
+  > = $Osdk.Instance<Assoc6411JpnBojCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FinancialInstitutionRegistry.Props = keyof FinancialInstitutionRegistry.Props,
+    K extends keyof Assoc6411JpnBojCrosswalkEdge.Props = keyof Assoc6411JpnBojCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FinancialInstitutionRegistry extends $ObjectTypeDefinition {
+export interface Assoc6411JpnBojCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FinancialInstitutionRegistry';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Assoc6411JpnBojCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FinancialInstitutionRegistry.ObjectSet;
-    props: FinancialInstitutionRegistry.Props;
-    linksType: FinancialInstitutionRegistry.Links;
-    strictProps: FinancialInstitutionRegistry.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FinancialInstitutionRegistry';
-    description: 'A registered financial institution subject to Bank of Japan oversight, including banks, securities firms, and payment institutions.';
-    displayName: 'Financial Institution Registry Entry';
+    objectSet: Assoc6411JpnBojCrosswalkEdge.ObjectSet;
+    props: Assoc6411JpnBojCrosswalkEdge.Props;
+    linksType: Assoc6411JpnBojCrosswalkEdge.Links;
+    strictProps: Assoc6411JpnBojCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Assoc6411JpnBojCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ASSOC-6411-JPN-BOJ concepts to external registries.';
+    displayName: 'ASSOC-6411-JPN-BOJ Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,30 @@ export interface FinancialInstitutionRegistry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicableObligations: $ObjectMetadata.Link<ComplianceObligation, false>;
+      sourceConcept: $ObjectMetadata.Link<Assoc6411JpnBojConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapitalAmount'
+       *   display name: 'CanonicalTargetId'
        */
-      capitalAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,15 +193,15 @@ export interface FinancialInstitutionRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +217,33 @@ export interface FinancialInstitutionRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InstitutionNameJapanese'
+       *   display name: 'MappingRelation'
        */
-      institutionNameJapanese: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InstitutionNameRomaji'
+       *   display name: 'OntologyVerificationState'
        */
-      institutionNameRomaji: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsDesignatedSystemicallyImportant'
+       *   display name: 'RepositoryAnchorId'
        */
-      isDesignatedSystemicallyImportant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseType'
+       *   display name: 'TargetConceptCode'
        */
-      licenseType: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'TargetSchemeCode'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,23 +257,23 @@ export interface FinancialInstitutionRegistry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FinancialInstitutionRegistry';
+    rid: 'ri.Assoc6411JpnBojCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FinancialInstitutionRegistry = {
+export const Assoc6411JpnBojCrosswalkEdge = {
   type: 'object',
-  apiName: 'FinancialInstitutionRegistry',
+  apiName: 'Assoc6411JpnBojCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FinancialInstitutionRegistry',
+    rid: 'ri.Assoc6411JpnBojCrosswalkEdge',
   },
-} satisfies FinancialInstitutionRegistry & {
+} satisfies Assoc6411JpnBojCrosswalkEdge & {
   internalDoNotUseMetadata: { rid: string };
-} as FinancialInstitutionRegistry;
+} as Assoc6411JpnBojCrosswalkEdge;

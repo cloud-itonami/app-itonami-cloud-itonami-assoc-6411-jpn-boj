@@ -1,7 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
   defineLink,
   defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -29,296 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-// Governance shell: west-manifest gov/DomainGovernedArtifact from ./governance-core.mts (codex:awai-network-oac-wave4),
-// instead of a per-repository copy.
-import {
-  domainGovernedArtifact,
-  governedInterfaceMapping,
-  sptEgressPermitted,
-  sptExecutionMode,
-  sptGovernanceStatus,
-  sptValidationDigest,
-} from "./governance-core.mts";
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
 
-export { domainGovernedArtifact, sptEgressPermitted, sptExecutionMode, sptGovernanceStatus, sptValidationDigest };
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-const interfaceMapping = governedInterfaceMapping;
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-export const objRegulatoryInstrument = defineObject({
-  apiName: "RegulatoryInstrument",
-  displayName: "Regulatory Instrument",
-  pluralDisplayName: "Regulatory Instruments",
-  description: "A published rule, circular, or directive issued by the Bank of Japan governing financial institutions and market participants.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objAssoc6411JpnBojSchemeEntry = defineObject({
+  apiName: "Assoc6411JpnBojSchemeEntry",
+  displayName: "ASSOC-6411-JPN-BOJ Scheme Entry",
+  pluralDisplayName: "ASSOC-6411-JPN-BOJ Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ASSOC-6411-JPN-BOJ).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    instrumentCode: str(),
-    titleJapanese: str(),
-    titleRomaji: str(),
-    effectiveDate: ts(),
-    status: str(),
-    isicCode: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objMonetaryPolicyDecision = defineObject({
-  apiName: "MonetaryPolicyDecision",
-  displayName: "Monetary Policy Decision",
-  pluralDisplayName: "Monetary Policy Decisions",
-  description: "A decision record from the Bank of Japan Policy Board (政策委員会) regarding interest rates, asset purchases, or other monetary policy actions.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objAssoc6411JpnBojConceptNode = defineObject({
+  apiName: "Assoc6411JpnBojConceptNode",
+  displayName: "ASSOC-6411-JPN-BOJ Concept Node",
+  pluralDisplayName: "ASSOC-6411-JPN-BOJ Concept Nodes",
+  description: "Deterministic classification node implementing oac.ContentAddressedArtifact.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    decisionDate: ts(),
-    policyRateTarget: dbl(),
-    unanimousVote: bool(),
-    dissentCount: int(),
-    minutesReference: str(),
-    nextReviewDate: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objComplianceObligation = defineObject({
-  apiName: "ComplianceObligation",
-  displayName: "Compliance Obligation",
-  pluralDisplayName: "Compliance Obligations",
-  description: "A specific compliance requirement imposed on financial institutions by a Bank of Japan regulatory instrument.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objAssoc6411JpnBojCrosswalkEdge = defineObject({
+  apiName: "Assoc6411JpnBojCrosswalkEdge",
+  displayName: "ASSOC-6411-JPN-BOJ Crosswalk Edge",
+  pluralDisplayName: "ASSOC-6411-JPN-BOJ Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting ASSOC-6411-JPN-BOJ concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    obligationCode: str(),
-    descriptionJapanese: str(),
-    reportingFrequency: str(),
-    penaltyTier: int(),
-    isActive: bool(),
-    lastAuditDate: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objFinancialInstitutionRegistry = defineObject({
-  apiName: "FinancialInstitutionRegistry",
-  displayName: "Financial Institution Registry Entry",
-  pluralDisplayName: "Financial Institution Registry Entrys",
-  description: "A registered financial institution subject to Bank of Japan oversight, including banks, securities firms, and payment institutions.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objAssoc6411JpnBojReceipt = defineObject({
+  apiName: "Assoc6411JpnBojReceipt",
+  displayName: "ASSOC-6411-JPN-BOJ Yataverse Receipt",
+  pluralDisplayName: "ASSOC-6411-JPN-BOJ Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for ASSOC-6411-JPN-BOJ.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    institutionNameJapanese: str(),
-    institutionNameRomaji: str(),
-    licenseType: str(),
-    registrationDate: ts(),
-    capitalAmount: dbl(),
-    isDesignatedSystemicallyImportant: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
+    verifiedAt: ts(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objAuditLedgerEntry = defineObject({
-  apiName: "AuditLedgerEntry",
-  displayName: "Audit Ledger Entry",
-  pluralDisplayName: "Audit Ledger Entrys",
-  description: "An immutable audit trail record documenting a compliance event, rule change, or policy decision within the BOJ catalog.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    eventTimestamp: ts(),
-    eventType: str(),
-    actorId: str(),
-    hashDigest: str(),
-    chainIndex: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objPolicyBoardMember = defineObject({
-  apiName: "PolicyBoardMember",
-  displayName: "Policy Board Member",
-  pluralDisplayName: "Policy Board Members",
-  description: "An individual member of the Bank of Japan Policy Board (政策委員会) with voting rights on monetary policy decisions.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    memberNameJapanese: str(),
-    memberNameRomaji: str(),
-    roleTitle: str(),
-    appointmentDate: ts(),
-    termEndDate: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkRegulatoryInstrumentImposesObligation = defineLink({
-  apiName: "regulatoryInstrumentImposesObligation",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objRegulatoryInstrument,
+    object: objAssoc6411JpnBojSchemeEntry,
     metadata: {
-      apiName: "imposedObligations",
-      displayName: "imposedObligations",
-      pluralDisplayName: "imposedObligations",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objComplianceObligation,
+    object: objAssoc6411JpnBojConceptNode,
     metadata: {
-      apiName: "imposingInstrument",
-      displayName: "imposingInstrument",
-      pluralDisplayName: "imposingInstrument",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkComplianceObligationAppliesToInstitution = defineLink({
-  apiName: "complianceObligationAppliesToInstitution",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objComplianceObligation,
+    object: objAssoc6411JpnBojConceptNode,
     metadata: {
-      apiName: "appliesToInstitutions",
-      displayName: "appliesToInstitutions",
-      pluralDisplayName: "appliesToInstitutions",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objFinancialInstitutionRegistry,
+    object: objAssoc6411JpnBojCrosswalkEdge,
     metadata: {
-      apiName: "applicableObligations",
-      displayName: "applicableObligations",
-      pluralDisplayName: "applicableObligations",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkMonetaryPolicyDecisionRecordsAudit = defineLink({
-  apiName: "monetaryPolicyDecisionRecordsAudit",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objMonetaryPolicyDecision,
+    object: objAssoc6411JpnBojSchemeEntry,
     metadata: {
-      apiName: "auditEntries",
-      displayName: "auditEntries",
-      pluralDisplayName: "auditEntries",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAuditLedgerEntry,
+    object: objAssoc6411JpnBojReceipt,
     metadata: {
-      apiName: "recordedDecision",
-      displayName: "recordedDecision",
-      pluralDisplayName: "recordedDecision",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkPolicyBoardMemberVotesOnDecision = defineLink({
-  apiName: "policyBoardMemberVotesOnDecision",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "assoc6411JpnBojToRepositoryAnchor",
   one: {
-    object: objPolicyBoardMember,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "votedDecisions",
-      displayName: "votedDecisions",
-      pluralDisplayName: "votedDecisions",
+      apiName: "assoc6411JpnBojGovernedRecords",
+      displayName: "assoc6411JpnBojGovernedRecords",
+      pluralDisplayName: "assoc6411JpnBojGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objMonetaryPolicyDecision,
+    object: objAssoc6411JpnBojSchemeEntry,
     metadata: {
-      apiName: "votingMembers",
-      displayName: "votingMembers",
-      pluralDisplayName: "votingMembers",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkRegulatoryInstrumentTriggersAudit = defineLink({
-  apiName: "regulatoryInstrumentTriggersAudit",
+export const linkToCanonicalParent = defineLink({
+  apiName: "assoc6411JpnBojToCanonicalParent",
   one: {
-    object: objRegulatoryInstrument,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "auditTrail",
-      displayName: "auditTrail",
-      pluralDisplayName: "auditTrail",
+      apiName: "assoc6411JpnBojSchemeItems",
+      displayName: "assoc6411JpnBojSchemeItems",
+      pluralDisplayName: "assoc6411JpnBojSchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAuditLedgerEntry,
+    object: objAssoc6411JpnBojSchemeEntry,
     metadata: {
-      apiName: "triggeringInstrument",
-      displayName: "triggeringInstrument",
-      pluralDisplayName: "triggeringInstrument",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionPublishRegulatoryInstrument = defineCreateObjectAction({
-  objectType: objRegulatoryInstrument,
-  apiName: "publish-regulatory-instrument",
-  displayName: "Publish Regulatory Instrument",
-  description: "Publishes a new BOJ regulatory instrument and creates the associated audit ledger entry.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objAssoc6411JpnBojSchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm ASSOC-6411-JPN-BOJ scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    instrumentCode: reqStr(),
-    titleJapanese: reqStr(),
-    titleRomaji: reqStr(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -327,17 +363,17 @@ export const actionPublishRegulatoryInstrument = defineCreateObjectAction({
   },
 });
 
-export const actionRecordMonetaryPolicyDecision = defineCreateObjectAction({
-  objectType: objMonetaryPolicyDecision,
-  apiName: "record-monetary-policy-decision",
-  displayName: "Record Monetary Policy Decision",
-  description: "Records a Policy Board decision including vote tally, rate target, and minutes reference.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objAssoc6411JpnBojConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a ASSOC-6411-JPN-BOJ concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    decisionDate: reqTs(),
-    policyRateTarget: reqDbl(),
-    unanimousVote: reqBool(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -346,74 +382,17 @@ export const actionRecordMonetaryPolicyDecision = defineCreateObjectAction({
   },
 });
 
-export const actionRegisterComplianceObligation = defineCreateObjectAction({
-  objectType: objComplianceObligation,
-  apiName: "register-compliance-obligation",
-  displayName: "Register Compliance Obligation",
-  description: "Creates a new compliance obligation linked to a regulatory instrument with reporting frequency and penalty tier.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objAssoc6411JpnBojCrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from ASSOC-6411-JPN-BOJ.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    obligationCode: reqStr(),
-    descriptionJapanese: reqStr(),
-    reportingFrequency: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionUpdateInstitutionRegistry = defineCreateObjectAction({
-  objectType: objFinancialInstitutionRegistry,
-  apiName: "update-institution-registry",
-  displayName: "Update Institution Registry",
-  description: "Updates capital amount, license status, or systemic importance designation for a registered financial institution.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    institutionNameJapanese: reqStr(),
-    institutionNameRomaji: reqStr(),
-    licenseType: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionAppendAuditLedgerEntry = defineCreateObjectAction({
-  objectType: objAuditLedgerEntry,
-  apiName: "append-audit-ledger-entry",
-  displayName: "Append Audit Ledger Entry",
-  description: "Appends an immutable, hash-chained entry to the audit ledger for traceability.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    eventTimestamp: reqTs(),
-    eventType: reqStr(),
-    actorId: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionAppointPolicyBoardMember = defineCreateObjectAction({
-  objectType: objPolicyBoardMember,
-  apiName: "appoint-policy-board-member",
-  displayName: "Appoint Policy Board Member",
-  description: "Registers a new Policy Board member with role, appointment date, and term end date.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    memberNameJapanese: reqStr(),
-    memberNameRomaji: reqStr(),
-    roleTitle: reqStr(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
